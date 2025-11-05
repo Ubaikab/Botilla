@@ -1,12 +1,15 @@
+import { sendWelcomeEmail } from '../emails/emailHandlers.js';
 import { generateToken } from '../lib/utils.js';
 import User from '../models/User.js';
 import bcrypt from 'bcryptjs';
+import { ENV } from './env.js';
+
 
 export const signup = async (req, res) => {
-  const { fullname, email, password } = req.body;
+  const { fullName, email, password } = req.body;
 
   try {
-    if (!fullname || !email || !password) {
+    if (!fullName || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
@@ -21,7 +24,7 @@ export const signup = async (req, res) => {
     }
     
     // Check if user already exists
-    const user = await User.findone({ email });
+    const user = await User.findOne({ email });
     if (user) return res.status(400).json({ message: 'User already exists' })
 
     const salt = await bcrypt.genSalt(10);
@@ -49,8 +52,12 @@ export const signup = async (req, res) => {
             profilePic:newUser.profilePic,
         });
 
-
-        //todo : send welcome email
+        try {
+            await sendWelcomeEmail(savedUser.email, savedUser.fullName, ENV.CLIENT_URL);
+        } catch (error) {
+            console.error("Failed to send welcome email after signup:", error);
+        }
+        
     }else{
         return res.status(400).json({ message: 'Invalid user data' });
     }
