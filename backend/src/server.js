@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+import cookieParser from 'cookie-parser';
+
 import express from 'express';
 
 import path from 'path';
@@ -17,6 +19,7 @@ const PORT = ENV.PORT || 3000;
 
 
 app.use(express.json()); // req.body
+app.use(cookieParser()); // req.cookies
 
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
