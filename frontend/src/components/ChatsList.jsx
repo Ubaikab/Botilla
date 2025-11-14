@@ -27,6 +27,9 @@ function ChatsList() {
               <img src={chat.profilePic || "/avatar.png"} alt={chat.fullName} />
             </div>
           </div>
+          <div className="flex flex-col">
+            <span className="font-medium text-slate-200">{chat.fullName}</span>
+          </div>
         </div>
       </div>
     ))}

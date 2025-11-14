@@ -42,9 +42,6 @@ export const sendMessage = async (req, res) => {
         if (!text && !image) {
             return res.status(400).json({ message: "Text or Image is required. " });
         }
-        if (senderId.equals(receiverId)) {
-            return res.status(400).json({ message: "Cannot send message to yourself." });
-        }
         const receiverExists = await User.exists({ _id: receiverId });   
         if (!receiverExists) {
             return res.status(404).json({ message: "Receiver not found." });
@@ -67,7 +64,8 @@ export const sendMessage = async (req, res) => {
 
         res.status(201).json(newMessage);
     } catch (error) {
-        
+        console.log("Error in sendMessage:", error.message);
+        res.status(500).json({ message: "Internal Server Error" });
     }
 };
 
@@ -90,7 +88,7 @@ export const getChatPartners = async (req, res) => {
             ),
         ];
 
-        const chatPartners = await User.find({ _id: { $in: chatPartnerIds } }).select('-password');
+        const chatPartners = await User.find({ _id: { $in: chatPartnerIds } }).select("-password");
 
         res.status(200).json(chatPartners);
 
