@@ -7,7 +7,7 @@ const mouseClickSound = new Audio("/sounds/mouse-click.mp3");
 
 function ProfileHeader() {
   const { logout, authUser, UpdateProfile } = useAuthStore();
-  const { isSoundEnabled, togglesSound } = useChatStore();
+  const { isSoundEnabled, toggleSound } = useChatStore();
   const [selectedImg, setSelectedImg] = useState(null);
 
   const fileInputRef = useRef(null);
@@ -69,11 +69,11 @@ function ProfileHeader() {
           </button>
 
           {/* Sound Toggle Button */ }
-          <button className="text-slate-400 hover:text-slate-200 transition-colors" 
+          <button className="text-slate-400 hover:text-slate-200 transition-colors"
             onClick={()=> {
               mouseClickSound.currentTime = 0,
               mouseClickSound.play().catch((error) => console.log("Sound play error:", error)),
-              togglesSound();
+              toggleSound();
             }}
           >
               {isSoundEnabled ? ( <Volume2Icon className="size-5" /> ) : ( <VolumeOffIcon className="size-5" /> )}
