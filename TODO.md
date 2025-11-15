@@ -1,1 +1,0 @@
-- [x] Edit ChatsList.jsx to display the full name next to the avatar in the chat list
