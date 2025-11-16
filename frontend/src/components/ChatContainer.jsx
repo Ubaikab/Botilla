@@ -11,7 +11,9 @@ function ChatContainer() {
     selectedUser,
     getMessagesByUserId,
     messages,
-    isMessagesLoading
+    isMessagesLoading,
+    subscribeToMessages,
+    unsubscribeToMessages,
   } = useChatStore();
   const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
@@ -19,7 +21,10 @@ function ChatContainer() {
 
   useEffect(() => {
     getMessagesByUserId(selectedUser._id);
-  },[selectedUser, getMessagesByUserId]);
+    subscribeToMessages();
+
+    return () => unsubscribeToMessages();
+  },[selectedUser, getMessagesByUserId, subscribeToMessages, unsubscribeToMessages]);
 
   useEffect(() => {
     if (messageEndRef.current) {
@@ -27,12 +32,14 @@ function ChatContainer() {
     }
   }, [messages]);
 
+  
+
   return (
     <>
       <ChatHeader />
-      <div className="flex-1 px-6 overflow-y-auto py-8">
+      <div className="flex-1 px-2 py-4 sm:px-6 sm:py-8 overflow-y-auto">
         {messages.length > 0 && !isMessagesLoading ? (
-          <div className="max-w-3xl mx-auto space-y-6">
+          <div className="max-w-none mx-0 space-y-2 sm:max-w-3xl sm:mx-auto sm:space-y-6">
             {messages.map((msg) => (
               <div
                 key={msg._id}
