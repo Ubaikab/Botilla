@@ -6,53 +6,42 @@ export function createWelcomeEmailTemplate(name, clientURL) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to Botilla</title>
-    <style>
-      @keyframes glow {
-        0% { box-shadow: 0 0 5px #00d4ff; }
-        50% { box-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
-        100% { box-shadow: 0 0 5px #00d4ff; }
-      }
-      .futuristic-btn {
-        animation: glow 2s infinite;
-      }
-    </style>
   </head>
-  <body style="font-family: 'Arial', sans-serif; line-height: 1.6; color: #e0e0e0; max-width: 600px; margin: 0 auto; padding: 20px; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);">
-    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; border-radius: 20px 20px 0 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-      <img src="https://img.freepik.com/free-psd/speech-bubble-chat-talk-communication-icon-3d-background-illustration_56104-2408.jpg?semt=ais_incoming&w=740&q=80" alt="Messenger Logo" style="width: 120px; height: auto; margin-bottom: 20px; filter: brightness(0) invert(1);">
-      <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; text-shadow: 0 0 10px #00d4ff;">Welcome to Botilla!</h1>
-      <p style="color: #b0b0b0; font-size: 16px; margin-top: 10px;">Enter the Future of Communication</p>
+  <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
+    <div style="background: linear-gradient(to right, #36D1DC, #5B86E5); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+      <img src="https://img.freepik.com/free-vector/hand-drawn-message-element-vector-cute-sticker_53876-118344.jpg?t=st=1741295028~exp=1741298628~hmac=0d076f885d7095f0b5bc8d34136cd6d64749455f8cb5f29a924281bafc11b96c&w=1480" alt="Botilla Logo" style="width: 80px; height: 80px; margin-bottom: 20px; border-radius: 50%; background-color: white; padding: 10px;">
+      <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 500;">Welcome to Botilla!</h1>
     </div>
-    <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 0 0 20px 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
-      <p style="font-size: 20px; color: #00d4ff;"><strong>Hello ${name},</strong></p>
-      <p style="font-size: 16px;">Embark on a revolutionary messaging experience! Botilla harnesses cutting-edge technology to connect you instantly with your network across the digital universe.</p>
-
-      <div style="background: rgba(0,212,255,0.1); padding: 30px; border-radius: 15px; margin: 30px 0; border-left: 5px solid #00d4ff; box-shadow: inset 0 0 20px rgba(0,212,255,0.2);">
-        <p style="font-size: 18px; margin: 0 0 20px 0; color: #ffffff;"><strong>Launch Sequence Initiated:</strong></p>
-        <ul style="padding-left: 20px; margin: 0; list-style: none;">
-          <li style="margin-bottom: 15px; color: #e0e0e0;">🚀 Configure your holographic avatar</li>
-          <li style="margin-bottom: 15px; color: #e0e0e0;">🌐 Discover quantum contacts</li>
-          <li style="margin-bottom: 15px; color: #e0e0e0;">💬 Initiate neural conversations</li>
-          <li style="margin-bottom: 0; color: #e0e0e0;">📡 Transmit multimedia across dimensions</li>
+    <div style="background-color: #ffffff; padding: 35px; border-radius: 0 0 12px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+      <p style="font-size: 18px; color: #5B86E5;"><strong>Hello ${name},</strong></p>
+      <p>We're excited to have you join our messaging platform! Botilla connects you with friends, family, and colleagues in real-time, no matter where they are.</p>
+      
+      <div style="background-color: #f8f9fa; padding: 25px; border-radius: 10px; margin: 25px 0; border-left: 4px solid #36D1DC;">
+        <p style="font-size: 16px; margin: 0 0 15px 0;"><strong>Get started in just a few steps:</strong></p>
+        <ul style="padding-left: 20px; margin: 0;">
+          <li style="margin-bottom: 10px;">Set up your profile picture</li>
+          <li style="margin-bottom: 10px;">Find and add your contacts</li>
+          <li style="margin-bottom: 10px;">Start a conversation</li>
+          <li style="margin-bottom: 0;">Share photos, videos, and more</li>
         </ul>
       </div>
-
-      <div style="text-align: center; margin: 40px 0;">
-        <a href="${clientURL}" class="futuristic-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; padding: 15px 40px; border-radius: 50px; font-weight: 600; display: inline-block; font-size: 18px; border: 2px solid #00d4ff;">Activate Botilla</a>
+      
+      <div style="text-align: center; margin: 30px 0;">
+        <a href=${clientURL} style="background: linear-gradient(to right, #36D1DC, #5B86E5); color: white; text-decoration: none; padding: 12px 30px; border-radius: 50px; font-weight: 500; display: inline-block;">Open Botilla</a>
       </div>
-
-      <p style="margin-bottom: 10px; font-size: 16px;">Need assistance navigating the interface? Our AI support is always online.</p>
-      <p style="margin-top: 0; font-size: 16px;">Happy communicating in the future!</p>
-
-      <p style="margin-top: 30px; margin-bottom: 0; color: #b0b0b0;">Regards,<br>The Botilla Quantum Team</p>
+      
+      <p style="margin-bottom: 5px;">If you need any help or have questions, we're always here to assist you.</p>
+      <p style="margin-top: 0;">Happy messaging!</p>
+      
+      <p style="margin-top: 25px; margin-bottom: 0;">Best regards,<br>The Botilla Team</p>
     </div>
-
-    <div style="text-align: center; padding: 20px; color: #666; font-size: 12px;">
-      <p>© 2025 Botilla. All rights reserved. | Powered by Advanced AI</p>
+    
+    <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+      <p>© 2025 Botilla. All rights reserved.</p>
       <p>
-        <a href="#" style="color: #00d4ff; text-decoration: none; margin: 0 10px;">Privacy Protocol</a>
-        <a href="#" style="color: #00d4ff; text-decoration: none; margin: 0 10px;">Terms of Service</a>
-        <a href="#" style="color: #00d4ff; text-decoration: none; margin: 0 10px;">Contact Nexus</a>
+        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Terms of Service</a>
+        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Contact Us</a>
       </p>
     </div>
   </body>
