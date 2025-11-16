@@ -19,7 +19,7 @@ export function createWelcomeEmailTemplate(name, clientURL) {
   </head>
   <body style="font-family: 'Arial', sans-serif; line-height: 1.6; color: #e0e0e0; max-width: 600px; margin: 0 auto; padding: 20px; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);">
     <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; border-radius: 20px 20px 0 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-      <img src="https://img.freepik.com/free-vector/chatbot-chat-message-vectorart_78370-4104.jpg?semt=ais_hybrid&w=740&q=80" alt="Messenger Logo" style="width: 120px; height: auto; margin-bottom: 20px; filter: brightness(0) invert(1);">
+      <img src="https://img.freepik.com/free-psd/speech-bubble-chat-talk-communication-icon-3d-background-illustration_56104-2408.jpg?semt=ais_incoming&w=740&q=80" alt="Messenger Logo" style="width: 120px; height: auto; margin-bottom: 20px; filter: brightness(0) invert(1);">
       <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; text-shadow: 0 0 10px #00d4ff;">Welcome to Botilla!</h1>
       <p style="color: #b0b0b0; font-size: 16px; margin-top: 10px;">Enter the Future of Communication</p>
     </div>

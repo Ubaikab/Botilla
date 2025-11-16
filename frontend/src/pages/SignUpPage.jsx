@@ -15,7 +15,7 @@ function SignUpPage() {
   }
 
   return <div className="w-full flex items-center justify-center p-4 bg-slate-900">
-    <div className="relative w-full max-w-6xl md:h-[800px] h-[650px]">
+    <div className="relative w-full max-w-6xl h-[90vh]">
       <BorderAnimatedContainer>
         <div className="w-full flex flex-col md:flex-row ">
           {/* Left Side */}
@@ -99,7 +99,7 @@ function SignUpPage() {
           {/* Right Side */}
           <div className="md:w-1/2 hidden md:flex items-center justify-center pl-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
             <div>
-              <img src="/signup.png" alt="People using mobile devices" className="w-full h-auto obtain-contain" />
+              <img src="/signup.png" alt="People using mobile devices" className="w-3/4 h-auto object-contain mx-auto" />
               <div className="mt-6 text-center">
                 <h3 className="text-xl font-medium text-cyan-400">Start Your Journey Today</h3>
 
